@@ -1162,12 +1162,6 @@ html[lang=ar] .gov .lbl{letter-spacing:0;text-transform:none;font-size:12px}
   <div class="bar"><s id="bar"></s></div>
   <div class="tag" data-i="ui.splash_tag">Mental Wellness Initiative</div>
 </div>
-<div id="intro" aria-hidden="true">
-  <div class="reel"><i style="background-image:url(assets/wadi.webp)"></i><i style="background-image:url(assets/cliff.webp)"></i><i style="background-image:url(assets/cave.webp)"></i></div>
-  <div class="breath"><div class="ring"></div><p data-i="ui.breathe">Take a breath</p></div>
-  <div class="veil"></div>
-  <button id="skip" type="button" data-i="ui.skip">Skip</button>
-</div>
 <div id="dot"></div>
 
 <script>
@@ -1548,11 +1542,11 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
 }
 
 /* ================= splash / intro / reveal ================= */
-const born = performance.now(), splash = $('#splash'), intro = $('#intro'), bar = $('#bar');
+const born = performance.now(), splash = $('#splash'), intro = document.createElement('div'), bar = $('#bar');
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const deepLink = /^#\/\w+/.test(location.hash);
 let done = 0, total = 0, revealing = false;
-const assets = [...new Set([...ITEMS.map(i => i.thumb), 'assets/wadi.webp', 'assets/cliff.webp', 'assets/cave.webp'])];
+const assets = [...new Set(ITEMS.map(i => i.thumb))];
 total = assets.length;
 const bump = () => { done++; bar.style.transform = `scaleX(${Math.min(.92, done / total)})` };
 const loads = assets.map(src => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => { bump(); res() }; im.src = src }));
@@ -1564,12 +1558,11 @@ function reveal() {
     layout(true); body.classList.add('revealed'); intro.classList.add('gone'); revealed = true;
     setTimeout(() => intro.remove(), 700);
     if (pending !== null || location.hash) { pending = null; route() }
-  }, 1000);
+  }, 150);
 }
-$('#skip').addEventListener('click', reveal);
 function endSplash() {
   bar.style.transform = 'scaleX(1)';
-  setTimeout(() => { splash.classList.add('out'); setTimeout(() => splash.remove(), 950); setTimeout(reveal, reduce || deepLink ? 700 : 5000) }, 300);
+  setTimeout(() => { splash.classList.add('out'); setTimeout(() => splash.remove(), 950); setTimeout(reveal, 300) }, 300);
 }
 Promise.race([Promise.all(loads), new Promise(r => setTimeout(r, 9000))]).then(() => {
   const wait = Math.max(0, 1150 - (performance.now() - born)); setTimeout(endSplash, wait);
