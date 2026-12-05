@@ -731,6 +731,23 @@ html[lang=ar] .eq-tag h1{letter-spacing:0;text-transform:none;font-size:clamp(17
 .eq-stats i{font-style:normal;opacity:.5}
 html[lang=ar] .eq-stats{letter-spacing:0;text-transform:none;font-size:13.5px}
 @media (max-width:760px){.eq-stats{padding-bottom:0}}
+
+/* ---- landing starts with the resources ---- */
+.eq-first{padding-top:clamp(92px,12vh,120px);padding-bottom:clamp(30px,5vw,60px)}
+.eq-intro{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:flex-end;justify-content:space-between;margin-bottom:clamp(20px,3vw,32px)}
+.eq-intro h1{font-family:var(--display);font-weight:500;font-size:clamp(26px,3.4vw,44px);line-height:1.08;letter-spacing:-.035em;color:var(--ink);margin:0 0 8px;text-wrap:balance}
+html[lang=ar] .eq-intro h1{letter-spacing:0;line-height:1.35}
+.eq-intro p{font-size:clamp(14px,1.2vw,16.5px);color:rgba(var(--inkrgb),.68);margin:0}
+.eq-chip{display:inline-flex !important;align-items:center;gap:8px;min-height:38px;padding:0 16px;border-radius:999px;background:rgba(var(--inkrgb),.06);border:1px solid var(--edge);font-size:13px !important;font-weight:500;color:var(--ink) !important}
+.eq-chip .ic{width:16px;height:16px;color:var(--accent)}
+.eq-first .eq-card{min-height:0;padding:22px;gap:10px}
+.eq-first .eq-ico{width:46px;height:46px}
+.eq-first .eq-ico .ic{width:22px;height:22px}
+.eq-first .eq-card h3{font-size:clamp(18px,1.5vw,21px)}
+.eq-first .eq-card p{font-size:13.5px;line-height:1.55}
+.eq-first .eq-btn{min-height:40px;margin-top:6px}
+.eq-first .eq-grid{gap:14px}
+.eq-first .eq-card .eq-btn{margin-top:auto}
 </style>
 </head>
 <body class="locked">
@@ -774,29 +791,16 @@ html[lang=ar] .eq-stats{letter-spacing:0;text-transform:none;font-size:13.5px}
 
 <div id="scrolltrack"></div>
 
-<section class="eq" id="eq" aria-labelledby="eqH">
-  <canvas id="orbCv" aria-hidden="true"></canvas>
-  <div class="eq-bottom chrome">
-    <div class="eq-rule"></div>
-    <div class="eq-line">
-      <div class="eq-tag">
-        <h1 id="eqH"><b data-i="eq.t1">Mental wellness, within reach.</b><span data-i="eq.t2">Self-checks, guidelines and support for Dhofar and all of Oman.</span></h1>
-        <div class="eq-cta">
-          <a class="pill-w" href="#/screening" data-i="eq.cta1">Take a self-check</a>
-          <a class="pill-g" href="#/services" data-i="ui.find_support">Find support</a>
-        </div>
-        <p class="eq-emerg" data-i="eq.emerg">In an emergency, call 9999</p>
-      </div>
-      <p class="eq-stats"><span data-i="eq.s1">16 polyclinics and health centers</span><i aria-hidden="true">·</i><span data-i="eq.s2">11 hospitals</span><i aria-hidden="true">·</i><span data-i="eq.s3">10 governorates</span></p>
-    </div>
-  </div>
-</section>
 
-<section class="eq-sec" id="eq-resources" aria-labelledby="eqResH">
+
+<section class="eq-sec eq-first" id="eq-resources" aria-labelledby="eqH">
   <div class="eqw">
-    <div class="eq-head reveal-up">
-      <span class="eq-eyebrow" data-i="eq.ex_k">What you will find</span>
-      <h2 id="eqResH" data-i="eq.ex_h">Care, guidance and support, in one place</h2>
+    <div class="eq-intro chrome">
+      <div>
+        <h1 id="eqH" data-i="eq.t1">Mental wellness, within reach.</h1>
+        <p data-i="eq.t2">Self-checks, guidelines and support for Dhofar and all of Oman.</p>
+      </div>
+      <p class="eq-chip"><svg class="ic"><use href="#i-heart"/></svg><span data-i="eq.emerg">In an emergency, call 9999</span></p>
     </div>
     <div class="eq-grid g4">
       <a class="eq-card reveal-up" href="#/guidelines"><span class="eq-ico"><svg class="ic"><use href="#i-doc"/></svg></span><h3 data-i="x.healthcare_guidelines"></h3><p data-i="x.healthcare_guidelines_desc"></p><span class="eq-btn" data-i="x.access_guidelines"></span></a>
@@ -1718,65 +1722,6 @@ applyLang(); buildHeadline(); renderItems(); renderNews(); renderSc(); layout(tr
     els.forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el) });
   } else els.forEach(function (el) { el.classList.add('in') });
 
-  /* ---- the sphere: frosted glass, light green (dark mode: deep green) ---- */
-  var cv = document.getElementById('orbCv'); if (!cv || !cv.getContext) return;
-  var ctx = cv.getContext('2d'), hero = document.getElementById('eq');
-  var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var W = 0, H = 0, DPR = 1, vis = true, mx = 0, my = 0, sx = 0, sy = 0, t0 = performance.now();
-  var dots = []; for (var i = 0; i < 46; i++) dots.push({ x: Math.random(), y: Math.random() * .8, r: Math.random() * 2.2 + .6, p: Math.random() * 6.28, v: Math.random() * .02 + .008 });
-  var PAL = {
-    light: { bg: ['#f8fcf6', '#e5f1e5', '#d2e6d6'], blobs: [[.82, .22, .5, 'rgba(150,212,165,.6)'], [.08, .88, .5, 'rgba(210,234,150,.55)'], [.45, -.08, .55, 'rgba(255,255,255,.95)']],
-      shadow: 'rgba(20,80,50,.3)', base: ['#ffffff', '#dff2e2', '#8fd0a5', '#2f8f63'], sw: ['rgba(70,175,160,.42)', 'rgba(196,228,96,.5)', 'rgba(20,110,80,.34)', 'rgba(255,255,255,.6)'], comp: 'source-over',
-      l1: 'rgba(255,255,255,.55)', l2: 'rgba(15,90,60,.16)', rim: 'rgba(255,255,255,.75)', rim2: 'rgba(15,90,60,.35)', dot: 'rgba(255,255,255,.75)' },
-    dark: { bg: ['#04100b', '#071a12', '#04100b'], blobs: [[.82, .2, .5, 'rgba(40,160,110,.3)'], [.1, .9, .5, 'rgba(120,200,90,.16)'], [.5, -.1, .5, 'rgba(60,200,170,.14)']],
-      shadow: 'rgba(0,0,0,.5)', base: ['#2c7a5b', '#124a36', '#0a2b1f', '#04120d'], sw: ['rgba(70,210,170,.5)', 'rgba(170,235,110,.45)', 'rgba(40,150,110,.45)', 'rgba(220,255,235,.3)'], comp: 'lighter',
-      l1: 'rgba(200,255,225,.4)', l2: 'rgba(120,230,180,.22)', rim: 'rgba(190,255,220,.6)', rim2: 'rgba(60,200,150,.3)', dot: 'rgba(190,255,220,.5)' }
-  };
-  function size() {
-    var r = hero.getBoundingClientRect(); DPR = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height;
-    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); if (reduce) draw(2.2);
-  }
-  function rg(x, y, r0, r1, st) { var g = ctx.createRadialGradient(x, y, r0, x, y, r1); st.forEach(function (q) { g.addColorStop(q[0], q[1]) }); return g }
-  function draw(t) {
-    var P = root.dataset.theme === 'dark' ? PAL.dark : PAL.light, mobile = W < 700;
-    var R = mobile ? Math.min(W * .34, H * .2) : Math.min(W * .21, H * .32);
-    var cx = (mobile ? W * .5 : W * .68) + sx * 18, cy = (mobile ? H * .3 : H * .42) + sy * 12 + Math.sin(t * .6) * 5;
-    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-    var bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, P.bg[0]); bg.addColorStop(.6, P.bg[1]); bg.addColorStop(1, P.bg[2]); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    P.blobs.forEach(function (b) { ctx.fillStyle = rg(b[0] * W, b[1] * H, 0, b[2] * W, [[0, b[3]], [1, 'rgba(255,255,255,0)']]); ctx.fillRect(0, 0, W, H) });
-    ctx.fillStyle = rg(cx, cy, R * .8, R * 2.4, [[0, 'rgba(110,200,150,.28)'], [1, 'rgba(110,200,150,0)']]); ctx.fillRect(0, 0, W, H);
-    for (var i = 0; i < dots.length; i++) { var d = dots[i], yy = ((d.y - t * d.v) % 1 + 1) % 1; ctx.fillStyle = P.dot; ctx.globalAlpha = .35 + .35 * Math.sin(t + d.p); ctx.beginPath(); ctx.arc(d.x * W, yy * H, d.r, 0, 6.2832); ctx.fill() }
-    ctx.globalAlpha = 1;
-    /* ground shadow */
-    ctx.save(); ctx.translate(cx, cy + R * 1.12); ctx.scale(1, .14); ctx.fillStyle = rg(0, 0, 0, R * 1.15, [[0, P.shadow], [1, 'rgba(0,0,0,0)']]); ctx.beginPath(); ctx.arc(0, 0, R * 1.15, 0, 6.2832); ctx.fill(); ctx.restore();
-    /* sphere */
-    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.clip();
-    ctx.fillStyle = rg(cx - R * .32, cy - R * .38, R * .05, R * 1.25, [[0, P.base[0]], [.32, P.base[1]], [.72, P.base[2]], [1, P.base[3]]]); ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
-    ctx.globalCompositeOperation = P.comp;
-    for (var j = 0; j < 8; j++) {
-      var a = t * (.1 + j * .011) * (j % 2 ? 1 : -1) + j * 1.2, rr = R * (.2 + (j % 4) * .17), bx = cx + Math.cos(a) * rr, by = cy + Math.sin(a * 1.15) * rr * .85, br = R * (.55 + (j % 3) * .15);
-      ctx.fillStyle = rg(bx, by, 0, br, [[0, P.sw[j % 4]], [1, 'rgba(255,255,255,0)']]); ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
-    }
-    ctx.globalCompositeOperation = 'source-over'; ctx.lineWidth = Math.max(1, R * .008);
-    for (var m = 0; m < 13; m++) {
-      var ph = t * .14 + m * .5; ctx.strokeStyle = m % 2 ? P.l1 : P.l2;
-      ctx.beginPath(); ctx.ellipse(cx + Math.sin(ph) * R * .1, cy + (m - 6) * R * .12, R * (1.08 - Math.abs(m - 6) * .05), R * (.18 + m * .01), Math.sin(ph * .7) * .45 - .3, 0, 6.2832); ctx.stroke();
-    }
-    ctx.fillStyle = rg(cx, cy, R * .6, R, [[0, 'rgba(255,255,255,0)'], [.82, P.rim2], [1, P.rim2]]); ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
-    ctx.fillStyle = rg(cx - R * .5, cy - R * .55, 0, R * .45, [[0, 'rgba(255,255,255,.9)'], [1, 'rgba(255,255,255,0)']]); ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
-    ctx.restore();
-    ctx.lineWidth = Math.max(1.2, R * .012); ctx.strokeStyle = P.rim; ctx.beginPath(); ctx.arc(cx, cy, R - ctx.lineWidth / 2, Math.PI * 1.05, Math.PI * 1.65); ctx.stroke();
-  }
-  function loop(now) {
-    requestAnimationFrame(loop);
-    if (!vis || document.hidden || body.classList.contains('sheetopen') || body.classList.contains('gridview') || body.classList.contains('menuopen') || body.classList.contains('lit')) return;
-    sx += (mx - sx) * .05; sy += (my - sy) * .05; draw((now - t0) / 1000);
-  }
-  addEventListener('pointermove', function (e) { mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2 }, { passive: true });
-  addEventListener('resize', size);
-  new MutationObserver(function () { if (reduce) draw(2.2) }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { vis = en[0].isIntersecting }, { threshold: 0 }).observe(hero);
-  size(); if (!reduce) requestAnimationFrame(loop);
 })();
 </script>
 </body>
